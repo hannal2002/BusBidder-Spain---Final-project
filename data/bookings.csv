@@ -1,0 +1,3 @@
+booking_id,offer_id,passenger_name,status,changeable,refundable,luggage_kg
+BUS-2F58DC2D,2,Test Passenger,confirmed,,,BUS-C1B9E0C9,16,Hanna,confirmed,False,False,25
+BUS-DD3A31CF,62,Hanna,confirmed,False,False,20

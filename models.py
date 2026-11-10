@@ -17,8 +17,10 @@ class Offer:
         self.rating = rating
 
 class TravellerRequest:
-    def __init__(self, destination_id, max_budget, max_transfers, preferred_time):
+    def __init__(self, destination_id, start_date, end_date, max_budget, max_transfers, preferred_time):
         self.destination_id = destination_id
+        self.start_date = start_date
+        self.end_date = end_date
         self.max_budget = max_budget
         self.max_transfers = max_transfers
         self.preferred_time = preferred_time

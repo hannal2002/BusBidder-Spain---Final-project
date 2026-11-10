@@ -1,16 +1,16 @@
-destination_id,name
-1,Barcelona
-2,Valencia
-3,Seville
-4,Malaga
-5,Granada
-6,Cordoba
-7,Bilbao
-8,San Sebastian
-9,Zaragoza
-10,Alicante
-11,Murcia
-12,Salamanca
-13,Toledo
-14,Santiago de Compostela
-15,Cadiz
+destination_id,destination_name,departure_city
+1,Barcelona,Madrid
+2,Valencia,Madrid
+3,Seville,Madrid
+4,Malaga,Madrid
+5,Granada,Madrid
+6,Cordoba,Madrid
+7,Bilbao,Madrid
+8,San Sebastian,Madrid
+9,Zaragoza,Madrid
+10,Alicante,Madrid
+11,Murcia,Madrid
+12,Salamanca,Madrid
+13,Toledo,Madrid
+14,Santiago de Compostela,Madrid
+15,Cadiz,Madrid

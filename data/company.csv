@@ -1,6 +1,6 @@
-company_id,name,type
-1,SolRuta,Budget
-2,Camino Express,Express
-3,CostaLink,Coastal
-4,VerdeBus,Environmental
-5,NocheVia,Night
+company_id,company_name,description
+1,SolRuta,Low-cost daytime services
+2,Camino Express,Fast direct connections
+3,CostaLink,Coastal routes
+4,VerdeBus,Environment-focused services
+5,NocheVia,Overnight and evening services
