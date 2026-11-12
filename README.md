@@ -3,7 +3,7 @@
 - Course: ACIT4420 Problem-solving with scripting
 - Student name: Hanna Linnea Østern
 - Student number: s385548
-- Repository: 
+- Repository: [GitHub repo](https://github.com/hannal2002/BusBidder-Spain---Final-project)
 
 ## Project description
 This project is a modular Python application which filter and ranks competing bus offers based on the requirements and preferences of an individual traveler. 
