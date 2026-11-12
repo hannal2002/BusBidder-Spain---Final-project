@@ -2,19 +2,11 @@
 from datetime import datetime
 
 
-DEFAULT_WEIGHTS = {
-    "price": 0.40,
-    "duration": 0.25,
-    "time": 0.15,
-    "flexibility": 0.20
-}
+CRITERIA = {"price", "duration", "time", "flexibility"}
 
 
-def rank_offers(offers, request, weights=None):
-    if weights is None:
-        weights = DEFAULT_WEIGHTS
-
-    if set(weights) != set(DEFAULT_WEIGHTS):
+def rank_offers(offers, request, weights):
+    if set(weights) != set(CRITERIA):
         raise ValueError("Invalid criteria")
 
     if any(w < 0 for w in weights.values()):

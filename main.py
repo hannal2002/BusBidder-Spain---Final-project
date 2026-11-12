@@ -9,13 +9,6 @@ from ranking import rank_offers
 from booking import update_seats, create_booking
 
 
-# Logging configuration
-logging.basicConfig(
-    filename="logs/app.log",
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
-
 
 # Traveller profiles
 PROFILES = {
@@ -63,6 +56,9 @@ def main():
 
     try:
         # Traveller requirements
+        print("\nHard constraints: Destination, dates, budget, transfers and available seats.")
+        print("Soft preferences: Price, duration, departure time and ticket flexibility.")
+
         destination = int(input("Destination ID: "))
         start_date = input("Start date (YYYY-MM-DD): ")
         end_date = input("End date (YYYY-MM-DD): ")
@@ -115,7 +111,11 @@ def main():
         for offer, score, scores in ranked:
             print(
                 f"Offer {offer.offer_id}: "
-                f"EUR {offer.price_euro}, Score: {score}"
+                f"EUR {offer.price_euro}, "
+                f"Duration: {offer.duration_minutes} min, "
+                f"Departure: {offer.departure_time}, "
+                f"Transfers: {offer.transfers}, "
+                f"Score: {score}"
             )
             print(
                 "Criteria:",
@@ -123,11 +123,28 @@ def main():
             )
 
         # Recommendation
-        best = ranked[0]
+        best = ranked[0][0]
+        cheapest = min(offer.price_euro for offer, score, scores in ranked)
+        fastest = min(offer.duration_minutes for offer, score, scores in ranked)
 
-        print("\nRecommended offer:", best[0].offer_id)
-        print("Reason: Highest score based on your traveller profile.")
-        print("Limitation: The best offer depends on the traveller profile.")
+        print("\nRecommended offer:", best.offer_id)
+        print("Reason: Highest weighted score for the selected profile.")
+        print("Price:", best.price_euro, "EUR")
+        print("Duration:", best.duration_minutes, "minutes")
+
+        if best.price_euro == cheapest:
+            print("Advantage: This is one of the cheapest matching offers.")
+        elif best.duration_minutes == fastest:
+            print("Advantage: This is one of the fastest matching offers.")
+        else:
+            print("Advantage: Best overall weighted score for this profile.")
+
+        if best.price_euro > cheapest:
+            print("Trade-off: A cheaper offer is available.")
+        elif best.duration_minutes > fastest:
+            print("Trade-off: A faster offer is available.")
+        else:
+            print("Trade-off: Other criteria may be more important to other travellers.")
 
         # Optional booking
         choice = input("\nBook an offer? (yes/no): ").strip().lower()

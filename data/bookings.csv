@@ -1,3 +1,8 @@
 booking_id,offer_id,passenger_name,status,changeable,refundable,luggage_kg
-BUS-2F58DC2D,2,Test Passenger,confirmed,,,BUS-C1B9E0C9,16,Hanna,confirmed,False,False,25
+BUS-2F58DC2D,2,Test Passenger,confirmed,,,
+BUS-C1B9E0C9,16,Hanna,confirmed,False,False,25
 BUS-DD3A31CF,62,Hanna,confirmed,False,False,20
+BUS-E35BC0E1,31,Arthur,confirmed,True,False,25
+BUS-E4620ECA,16,Lars,confirmed,False,False,25
+BUS-248E2E0F,16,Per,confirmed,False,False,25
+BUS-AC94D549,46,Per A,confirmed,True,True,25
