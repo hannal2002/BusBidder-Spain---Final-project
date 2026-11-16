@@ -1,14 +1,10 @@
-
 import unittest
 from types import SimpleNamespace
 
 from filtering import filter_offers
 from ranking import rank_offers
 from booking import create_booking
-
-
 class TestBusBidder(unittest.TestCase):
-
     def setUp(self):
         self.request = SimpleNamespace(
             destination_id=1,
@@ -35,7 +31,7 @@ class TestBusBidder(unittest.TestCase):
         )
 
     def test_normal(self):
-        # The cheaper offer should rank first when price has full weight.
+        #The cheaper offer should rank first when price has full weight.
         expensive = SimpleNamespace(**vars(self.offer))
         expensive.offer_id = 2
         expensive.price_euro = 80
@@ -54,12 +50,12 @@ class TestBusBidder(unittest.TestCase):
         self.assertEqual(result[0][0].offer_id, 1)
 
     def test_invalid(self):
-        # An empty passenger name must be rejected.
+        #An empty passenger name must be rejected.
         with self.assertRaises(ValueError):
             create_booking(self.offer, "")
 
     def test_missing_data(self):
-        # An offer without a travel date should be filtered out.
+        #An offer without a travel date should be filtered out.
         self.offer.travel_date = ""
 
         result = filter_offers([self.offer], self.request)
@@ -67,13 +63,12 @@ class TestBusBidder(unittest.TestCase):
         self.assertEqual(len(result), 0)
 
     def test_boundary(self):
-        # An offer exactly at the budget limit should be accepted.
+        #An offer exactly at the budget limit should be accepted.
         self.offer.price_euro = 100
 
         result = filter_offers([self.offer], self.request)
 
         self.assertEqual(len(result), 1)
-
 
 if __name__ == "__main__":
     unittest.main()

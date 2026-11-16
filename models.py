@@ -25,15 +25,12 @@ class TravellerRequest:
         self.max_transfers = max_transfers
         self.preferred_time = preferred_time
 
-
 class Booking:
     def __init__(self, booking_id, offer, passenger_name):
         self.booking_id = booking_id
         self.offer = offer
         self.passenger_name = passenger_name
         self.status = "pending" #Blir confirmed når man oppretter en booking. Lagrer statusen i objektet
-
-
 #Adding other classes
 class FareConditions:
     def __init__(self, changeable, refundable, luggage_kg):

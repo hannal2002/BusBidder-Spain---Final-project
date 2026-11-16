@@ -1,4 +1,3 @@
-
 import csv
 import re
 import uuid
@@ -8,10 +7,8 @@ from models import Booking
 
 BOOKINGS_FILE = Path("data/bookings.csv")
 
-
 def valid_booking_reference(reference):
     return bool(re.fullmatch(r"BUS-[A-F0-9]{8}", reference))
-
 
 def load_bookings():
     if not BOOKINGS_FILE.exists():
@@ -19,7 +16,6 @@ def load_bookings():
 
     with open(BOOKINGS_FILE, newline="", encoding="utf-8") as file:
         return list(csv.DictReader(file))
-
 
 def update_seats(offers):
     bookings = load_bookings()
@@ -33,7 +29,6 @@ def update_seats(offers):
 
         offer.available_seats = max(0, offer.available_seats - booked)
 
-
 def create_booking(offer, passenger_name):
     if not passenger_name.strip():
         raise ValueError("Passenger name cannot be empty")
@@ -41,7 +36,7 @@ def create_booking(offer, passenger_name):
     if offer.available_seats <= 0:
         raise ValueError("No seats available")
 
-    # Generate a unique booking reference
+    #Generate a unique booking reference
     bookings = load_bookings()
     existing_ids = {booking["booking_id"] for booking in bookings}
 
@@ -53,11 +48,11 @@ def create_booking(offer, passenger_name):
     if not valid_booking_reference(booking_id):
         raise ValueError("Invalid booking reference")
 
-    # Create booking
+    #Create booking
     booking = Booking(booking_id, offer, passenger_name.strip())
     booking.status = "confirmed"
 
-    # Save booking to CSV
+    #Save booking to CSV
     BOOKINGS_FILE.parent.mkdir(exist_ok=True)
     new_file = not BOOKINGS_FILE.exists()
 
@@ -80,8 +75,7 @@ def create_booking(offer, passenger_name):
             offer.fare_conditions.luggage_kg
         ])
 
-
-    # Update seats after saving
+    #Update seats after saving
     offer.available_seats -= 1
 
     logging.info("Booking confirmed: %s", booking.booking_id)

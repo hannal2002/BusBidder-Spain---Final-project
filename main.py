@@ -1,4 +1,3 @@
-
 import logging
 from datetime import datetime
 
@@ -8,15 +7,12 @@ from filtering import filter_offers
 from ranking import rank_offers
 from booking import update_seats, create_booking
 
-
-
-# Traveller profiles
+#Traveller profiles
 PROFILES = {
     "1": {"price": 0.60, "duration": 0.20, "time": 0.10, "flexibility": 0.10},
     "2": {"price": 0.15, "duration": 0.40, "time": 0.30, "flexibility": 0.15},
     "3": {"price": 0.20, "duration": 0.15, "time": 0.15, "flexibility": 0.50}
 }
-
 
 def choose_weights():
     print("\nChoose traveller profile:")
@@ -28,21 +24,18 @@ def choose_weights():
 
     if choice not in PROFILES:
         raise ValueError("Invalid profile")
-
     return PROFILES[choice]
 
-
-# Decorator for logging program start
+#Decorator for logging program start
 def log_start(func):
     def wrapper():
         logging.info("Program started")
         return func()
     return wrapper
 
-
 @log_start
 def main():
-    # Load CSV data
+    #Load CSV data
     companies = load_reference_ids("data/company.csv", "company_id")
     destinations = load_reference_ids("data/destination.csv", "destination_id")
     offers = load_offers("data/offers.csv", companies, destinations)
@@ -55,7 +48,7 @@ def main():
     print("\nWelcome to BusBidder Spain!")
 
     try:
-        # Traveller requirements
+        #Traveller requirements
         print("\nHard constraints: Destination, dates, budget, transfers and available seats.")
         print("Soft preferences: Price, duration, departure time and ticket flexibility.")
 
@@ -68,7 +61,7 @@ def main():
             "Preferred time (morning/afternoon/evening/night): "
         ).strip().lower()
 
-        # Validate input
+        #Validate input
         datetime.strptime(start_date, "%Y-%m-%d")
         datetime.strptime(end_date, "%Y-%m-%d")
 
@@ -93,17 +86,17 @@ def main():
             preferred_time=preferred_time
         )
 
-        # Filter offers
+        #Filter offers
         filtered = filter_offers(offers, request)
 
         if not filtered:
             print("No matching offers found.")
             return
 
-        # Choose traveller profile
+        #Choose traveller profile
         weights = choose_weights()
 
-        # Rank offers
+        #Rank offers
         ranked = rank_offers(filtered, request, weights)
 
         print("\nRanked offers:")
@@ -122,7 +115,7 @@ def main():
                 {key: round(value, 2) for key, value in scores.items()}
             )
 
-        # Recommendation
+        #Recommendation
         best = ranked[0][0]
         cheapest = min(offer.price_euro for offer, score, scores in ranked)
         fastest = min(offer.duration_minutes for offer, score, scores in ranked)
@@ -146,7 +139,7 @@ def main():
         else:
             print("Trade-off: Other criteria may be more important to other travellers.")
 
-        # Optional booking
+        #Optional booking
         choice = input("\nBook an offer? (yes/no): ").strip().lower()
 
         if choice != "yes":
@@ -176,7 +169,6 @@ def main():
     except ValueError as error:
         print("Invalid input:", error)
         logging.warning("Invalid input: %s", error)
-
 
 if __name__ == "__main__":
     main()

@@ -1,22 +1,18 @@
-
 import csv
 import logging
 from datetime import date, datetime
 from pathlib import Path
 from models import Offer, FareConditions
 
-# Log errors and important events
+#Log errors and important events
 Path("logs").mkdir(exist_ok=True)
 logging.basicConfig(
     filename="logs/app.log",
     level=logging.INFO,
     format="%(levelname)s: %(message)s"
 )
-
-
 class DataError(Exception):
     pass
-
 
 def read_csv(file_path):
     try:
@@ -25,7 +21,6 @@ def read_csv(file_path):
     except FileNotFoundError as error:
         logging.error("Missing file: %s", file_path)
         raise DataError(f"File not found: {file_path}") from error
-
 
 def create_offer(row):
     fare = FareConditions(
@@ -49,12 +44,10 @@ def create_offer(row):
         rating=float(row["rating"])
     )
 
-
 def parse_bool(value):
     if value not in ("True", "False"):
         raise DataError(f"Invalid boolean: {value}")
     return value == "True"
-
 
 def validate_offer(offer, company_ids=None, destination_ids=None):
     if offer.price_euro < 0:
@@ -88,16 +81,14 @@ def validate_offer(offer, company_ids=None, destination_ids=None):
     except ValueError as error:
         raise DataError("Invalid date or time") from error
 
-    # Overnight journeys are allowed
+    #Overnight journeys are allowed. Journey duration matches times for departure and arrival. 
     calculated_duration = (
         (arrival - departure).total_seconds() / 60
     ) % 1440
 
     if calculated_duration != offer.duration_minutes:
         raise DataError("Inconsistent journey duration")
-
     return True
-
 
 def load_offers(file_path, company_ids=None, destination_ids=None):
     offers = []
@@ -107,17 +98,14 @@ def load_offers(file_path, company_ids=None, destination_ids=None):
             offer = create_offer(row)
             validate_offer(offer, company_ids, destination_ids)
             offers.append(offer)
-
         except (DataError, ValueError, TypeError, KeyError) as error:
             logging.warning("Offer skipped: %s | %s", error, row)
 
     logging.info("Loaded %s valid offers", len(offers))
     return offers
 
-
 def load_reference_ids(file_path, id_column):
     ids = set()
-
     for row in read_csv(file_path):
         try:
             value = int(row[id_column])
@@ -126,5 +114,4 @@ def load_reference_ids(file_path, id_column):
             ids.add(value)
         except (ValueError, TypeError, KeyError) as error:
             logging.warning("Invalid reference row: %s | %s", error, row)
-
     return ids

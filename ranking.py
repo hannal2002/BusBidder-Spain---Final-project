@@ -1,9 +1,7 @@
 #Beregne poeng og sortere tilbud
 from datetime import datetime
 
-
 CRITERIA = {"price", "duration", "time", "flexibility"}
-
 
 def rank_offers(offers, request, weights):
     if set(weights) != set(CRITERIA):
@@ -18,7 +16,7 @@ def rank_offers(offers, request, weights):
     if not offers:
         return []
 
-    # Use the traveller's budget and a fixed duration limit
+    #Use the traveller's budget and a fixed duration limit
     max_price = request.max_budget
     max_duration = 1440
 
