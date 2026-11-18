@@ -7,13 +7,14 @@ from filtering import filter_offers
 from ranking import rank_offers
 from booking import update_seats, create_booking
 
-#Traveller profiles
+#Traveller profiles. Numbers chosen based on the wishes of the profile type
 PROFILES = {
     "1": {"price": 0.60, "duration": 0.20, "time": 0.10, "flexibility": 0.10},
     "2": {"price": 0.15, "duration": 0.40, "time": 0.30, "flexibility": 0.15},
     "3": {"price": 0.20, "duration": 0.15, "time": 0.15, "flexibility": 0.50}
 }
 
+#User needs to choose one of the profiles
 def choose_weights():
     print("\nChoose traveller profile:")
     print("1. Budget traveller")
@@ -42,6 +43,7 @@ def main():
 
     update_seats(offers)
 
+    #Expected to be 75 offers
     print("Loaded companies:", len(companies))
     print("Loaded destinations:", len(destinations))
     print("Loaded offers:", len(offers))
@@ -77,6 +79,7 @@ def main():
         if preferred_time not in ("morning", "afternoon", "evening", "night"):
             raise ValueError("Invalid preferred time")
 
+        #Collect everything
         request = TravellerRequest(
             destination_id=destination,
             start_date=start_date,
@@ -93,10 +96,10 @@ def main():
             print("No matching offers found.")
             return
 
-        #Choose traveller profile
+        #Based on the traveler profile chosen
         weights = choose_weights()
 
-        #Rank offers
+        #Rank offers based on the offers filtered, the users requests, and weights of the chosen profile
         ranked = rank_offers(filtered, request, weights)
 
         print("\nRanked offers:")
@@ -112,11 +115,11 @@ def main():
             )
             print(
                 "Criteria:",
-                {key: round(value, 2) for key, value in scores.items()}
+                {key: round(value, 2) for key, value in scores.items()} #New dictionary that is easy to read
             )
 
         #Recommendation
-        best = ranked[0][0]
+        best = ranked[0][0] #First element
         cheapest = min(offer.price_euro for offer, score, scores in ranked)
         fastest = min(offer.duration_minutes for offer, score, scores in ranked)
 
@@ -125,6 +128,7 @@ def main():
         print("Price:", best.price_euro, "EUR")
         print("Duration:", best.duration_minutes, "minutes")
 
+        #Pros and cons
         if best.price_euro == cheapest:
             print("Advantage: This is one of the cheapest matching offers.")
         elif best.duration_minutes == fastest:
@@ -148,6 +152,7 @@ def main():
 
         offer_id = int(input("Enter offer ID: "))
 
+        #Can only choose an offer that has succeded the filtering
         selected = next(
             (offer for offer, score, scores in ranked
              if offer.offer_id == offer_id),
@@ -158,14 +163,17 @@ def main():
             print("Invalid offer selection.")
             return
 
+        #Create booking
         name = input("Passenger name: ")
         booking = create_booking(selected, name)
 
+        #Confirm booking
         print("\nBooking confirmed!")
         print("Reference:", booking.booking_id)
         print("Passenger:", booking.passenger_name)
         print("Remaining seats:", selected.available_seats)
 
+    #Error message (not all errors though)
     except ValueError as error:
         print("Invalid input:", error)
         logging.warning("Invalid input: %s", error)

@@ -44,46 +44,49 @@ def create_offer(row):
         rating=float(row["rating"])
     )
 
+#Convert text from files to boolean value
 def parse_bool(value):
     if value not in ("True", "False"):
         raise DataError(f"Invalid boolean: {value}")
     return value == "True"
 
+#Validating offer, company and destinations is not necessarily needed
 def validate_offer(offer, company_ids=None, destination_ids=None):
-    if offer.price_euro < 0:
+    if offer.price_euro < 0: #Free tickets are ok
         raise DataError("Negative price")
 
-    if offer.duration_minutes <= 0:
+    if offer.duration_minutes <= 0: #A journey can't last for 0 min
         raise DataError("Invalid duration")
 
-    if offer.transfers < 0:
+    if offer.transfers < 0: #Can't be negative transfers. 0 is direct
         raise DataError("Negative transfers")
 
-    if offer.available_seats <= 0:
+    if offer.available_seats <= 0: #Can't offer journeys with no available seats
         raise DataError("No available seats")
 
-    if not 0 <= offer.rating <= 5:
+    if not 0 <= offer.rating <= 5: #Rating range chosen between 0-5
         raise DataError("Invalid rating")
 
-    if offer.fare_conditions.luggage_kg < 0:
+    if offer.fare_conditions.luggage_kg < 0: #Can't be negative, but can be nothing
         raise DataError("Invalid luggage allowance")
 
-    if company_ids is not None and offer.company_id not in company_ids:
-        raise DataError("Unknown company")
+    if company_ids is not None and offer.company_id not in company_ids:#Checks if the company exists
+        raise DataError("Unknown company") 
 
-    if destination_ids is not None and offer.destination_id not in destination_ids:
+    if destination_ids is not None and offer.destination_id not in destination_ids: #Checks if the destination exists
         raise DataError("Unknown destination")
 
+    #Valid date and time format
     try:
         travel_date = date.fromisoformat(offer.travel_date)
-        departure = datetime.strptime(offer.departure_time, "%H:%M")
+        departure = datetime.strptime(offer.departure_time, "%H:%M") #In this format, hours:minutes
         arrival = datetime.strptime(offer.arrival_time, "%H:%M")
     except ValueError as error:
         raise DataError("Invalid date or time") from error
 
     #Overnight journeys are allowed. Journey duration matches times for departure and arrival. 
-    calculated_duration = (
-        (arrival - departure).total_seconds() / 60
+    calculated_duration = ( #Caculate minutes from departure to arrival
+        (arrival - departure).total_seconds() / 60 #Convert to minutes
     ) % 1440
 
     if calculated_duration != offer.duration_minutes:

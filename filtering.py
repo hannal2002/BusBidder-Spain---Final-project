@@ -1,5 +1,3 @@
-
-
 def filter_offers(offers, request):
     valid_offers = []
 
