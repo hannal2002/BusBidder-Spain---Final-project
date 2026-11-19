@@ -88,11 +88,13 @@ def validate_offer(offer, company_ids=None, destination_ids=None):
     calculated_duration = ( #Caculate minutes from departure to arrival
         (arrival - departure).total_seconds() / 60 #Convert to minutes
     ) % 1440
-
+    
+    #Compare calulcated travel time with said travel time in CSV file
     if calculated_duration != offer.duration_minutes:
         raise DataError("Inconsistent journey duration")
     return True
 
+#Containing all possible offers 
 def load_offers(file_path, company_ids=None, destination_ids=None):
     offers = []
 
@@ -100,19 +102,20 @@ def load_offers(file_path, company_ids=None, destination_ids=None):
         try:
             offer = create_offer(row)
             validate_offer(offer, company_ids, destination_ids)
-            offers.append(offer)
-        except (DataError, ValueError, TypeError, KeyError) as error:
-            logging.warning("Offer skipped: %s | %s", error, row)
+            offers.append(offer) #Only happens if the creation and validation is ok
+        except (DataError, ValueError, TypeError, KeyError) as error: #If invalid offer
+            logging.warning("Offer skipped: %s | %s", error, row) 
 
     logging.info("Loaded %s valid offers", len(offers))
     return offers
 
+#Read ID from CSV
 def load_reference_ids(file_path, id_column):
     ids = set()
     for row in read_csv(file_path):
         try:
             value = int(row[id_column])
-            if value <= 0 or value in ids:
+            if value <= 0 or value in ids: #No negative IDs, no duplicates
                 raise ValueError("Invalid or duplicate ID")
             ids.add(value)
         except (ValueError, TypeError, KeyError) as error:
