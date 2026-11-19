@@ -5,7 +5,7 @@ from datetime import datetime
 CRITERIA = {"price", "duration", "time", "flexibility"}
 
 def rank_offers(offers, request, weights):
-    if set(weights) != set(CRITERIA): #The weights need to contain the four criteria
+    if set(weights) != CRITERIA: #The weights need to contain the four criteria
         raise ValueError("Invalid criteria")
 
     if any(w < 0 for w in weights.values()):
@@ -71,7 +71,7 @@ def rank_offers(offers, request, weights):
 
         results.append((offer, round(total, 2), scores))
 
-    
+
     return sorted(
         results,
         key=lambda item: (-item[1], item[0].price_euro, item[0].offer_id)

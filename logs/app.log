@@ -519,3 +519,6 @@ WARNING: Invalid input: could not convert string to float: 'abc'
 INFO: Program started
 INFO: Loaded 75 valid offers
 INFO: Booking confirmed: BUS-AC94D549
+INFO: Program started
+INFO: Loaded 75 valid offers
+WARNING: Invalid input: invalid literal for int() with base 10: 'git status'
